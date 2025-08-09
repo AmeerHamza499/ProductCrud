@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Database Categories";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Database Categories</h3>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.Categories != null && ViewBag.Categories.Count > 0)
+                    {
+                        <div class="alert alert-success">
+                            <h5>✅ Categories found in database:</h5>
+                            <ul>
+                                @foreach (var category in ViewBag.Categories)
+                                {
+                                    <li>@category.Name (ID: @category.Id)</li>
+                                }
+                            </ul>
+                        </div>
+                        <p>Your categories are properly set up! You can now use the product management system.</p>
+                        <a asp-controller="Products" asp-action="Index" class="btn btn-primary">Go to Products</a>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <h5>⚠️ No categories found in database</h5>
+                            <p>The database needs to be initialized with categories.</p>
+                        </div>
+                        <a asp-action="InitializeDatabase" class="btn btn-success">Initialize Database</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
